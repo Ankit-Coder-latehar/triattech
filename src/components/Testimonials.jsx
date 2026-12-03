@@ -3,11 +3,11 @@ import { useState, useEffect, useRef } from 'react'
 const slides = [
   {
     initials: 'JM', name: 'James Morrison', role: 'CTO, FinServe Global',
-    text: '"Triatech placed a fully onboarded cloud team of 15 engineers within 3 weeks. The quality and speed were unmatched — they genuinely understood our AWS migration challenges."',
+    text: '"Tria Tech Network placed a fully onboarded cloud team of 15 engineers within 3 weeks. The quality and speed were unmatched — they genuinely understood our AWS migration challenges."',
   },
   {
     initials: 'SR', name: 'Sophia Richards', role: 'CISO, MedTech Corp',
-    text: '"We struggled to find senior cybersecurity talent for 6 months. Triatech\'s specialist team sourced our entire SOC in 4 weeks. Absolutely game-changing for our security posture."',
+    text: '"We struggled to find senior cybersecurity talent for 6 months. Tria Tech Network\'s specialist team sourced our entire SOC in 4 weeks. Absolutely game-changing for our security posture."',
   },
   {
     initials: 'AK', name: 'Amir Khan', role: 'VP Engineering, RetailTech Inc',
@@ -15,28 +15,34 @@ const slides = [
   },
   {
     initials: 'LP', name: 'Laura Petit', role: 'HR Director, LogiSoft',
-    text: '"Triatech\'s permanent recruitment process is thorough and genuinely adds value. Every hire they\'ve made for us has integrated brilliantly — we consider them a true talent partner."',
+    text: '"Tria Tech Network\'s permanent recruitment process is thorough and genuinely adds value. Every hire they\'ve made for us has integrated brilliantly — we consider them a true talent partner."',
   },
   {
     initials: 'DW', name: 'Daniel Whitmore', role: 'CEO, NexGen Robotics',
-    text: '"From initial brief to final placement, Triatech\'s process was seamless. They didn\'t just fill a vacancy — they found us a lead AI architect who\'s already transformed our R&D output in just two months."',
+    text: '"From initial brief to final placement, Tria Tech Network\'s process was seamless. They didn\'t just fill a vacancy — they found us a lead AI architect who\'s already transformed our R&D output in just two months."',
   },
   {
     initials: 'PV', name: 'Priya Verma', role: 'Head of Digital, GreenPulse Energy',
-    text: '"We were sceptical about outsourcing our digital transformation hiring, but Triatech changed our minds completely. Their consultants are sharp, honest, and deeply committed to long-term cultural fit — not just quick placements."',
+    text: '"We were sceptical about outsourcing our digital transformation hiring, but Tria Tech Network changed our minds completely. Their consultants are sharp, honest, and deeply committed to long-term cultural fit."',
   },
 ]
 
 export default function Testimonials() {
   const [current, setCurrent] = useState(0)
+  const [windowWidth, setWindowWidth] = useState(typeof window !== 'undefined' ? window.innerWidth : 1200)
   const trackRef = useRef(null)
   const autoRef  = useRef(null)
   const startX   = useRef(0)
 
+  useEffect(() => {
+    const handleResize = () => setWindowWidth(window.innerWidth)
+    window.addEventListener('resize', handleResize)
+    return () => window.removeEventListener('resize', handleResize)
+  }, [])
+
   const perView = () => {
-    if (typeof window === 'undefined') return 3
-    if (window.innerWidth < 640) return 1
-    if (window.innerWidth < 1024) return 2
+    if (windowWidth < 640) return 1
+    if (windowWidth < 1024) return 2
     return 3
   }
 
@@ -55,7 +61,7 @@ export default function Testimonials() {
   useEffect(() => {
     resetAuto()
     return () => clearInterval(autoRef.current)
-  }, [])
+  }, [windowWidth])
 
   useEffect(() => {
     if (!trackRef.current) return
@@ -63,30 +69,30 @@ export default function Testimonials() {
     if (!card) return
     const w = card.offsetWidth + 24
     trackRef.current.style.transform = `translateX(-${current * perView() * w}px)`
-  }, [current])
+  }, [current, windowWidth])
 
   const handlePrev = () => { goTo(current - 1); resetAuto() }
   const handleNext = () => { goTo(current + 1); resetAuto() }
 
   return (
-    <section className="py-20 bg-white">
+    <section className="py-24 bg-white">
       <div className="container mx-auto px-6">
         {/* Header */}
-        <div className="text-center max-w-xl mx-auto mb-12">
-          <span className="inline-block bg-brand-pale text-brand text-xs font-bold tracking-widest
-                           uppercase px-4 py-1.5 rounded-full mb-3">
+        <div className="text-center max-w-xl mx-auto mb-14">
+          <span className="inline-block bg-brand-pale text-[#FD486E] text-xs font-bold tracking-widest
+                           uppercase px-4 py-1.5 rounded-full mb-3 border border-[#FD486E]/15">
             Client Success
           </span>
-          <h2 className="text-3xl md:text-4xl font-extrabold text-gray-900">
-            What Our Clients <span className="text-brand">Say</span>
+          <h2 className="text-3xl md:text-4xl font-black text-gray-900">
+            What Our Clients <span className="text-triatech-gradient">Say</span>
           </h2>
           <p className="text-gray-500 text-sm mt-3">
-            Trusted by industry leaders worldwide — here is what they have to say about partnering with Triatech.
+            Trusted by industry leaders worldwide — here is what they have to say about partnering with Tria Tech Network.
           </p>
         </div>
 
         {/* Carousel */}
-        <div className="overflow-hidden">
+        <div className="overflow-hidden py-2">
           <div
             ref={trackRef}
             className="testimonials-track flex gap-6"
@@ -101,23 +107,19 @@ export default function Testimonials() {
               <div
                 key={i}
                 className="testimonial-card flex-shrink-0 w-full sm:w-[calc(50%-12px)] lg:w-[calc(33.333%-16px)]
-                           border border-gray-200 rounded-2xl p-7 hover:border-brand hover:shadow-card
-                           transition-all duration-300 bg-white group"
+                           border border-gray-200/80 rounded-3xl p-7 hover:border-[#FD486E]/60 shadow-card hover:shadow-card-lg
+                           transition-all duration-300 bg-white group hover:-translate-y-1 flex flex-col"
               >
-                {/* Stars */}
                 <div className="text-amber-400 text-sm mb-4">★★★★★</div>
 
-                {/* Quote icon */}
-                <i className="fa fa-quote-left text-2xl text-brand/20 mb-3 block"></i>
+                <i className="fa fa-quote-left text-2xl text-[#FD486E]/30 group-hover:text-[#FD486E] transition-colors duration-300 mb-3 block"></i>
 
-                {/* Review text */}
                 <p className="text-gray-700 text-sm leading-relaxed italic mb-6 flex-1">{s.text}</p>
 
-                {/* Author */}
                 <div className="flex items-center gap-3 pt-4 border-t border-gray-100">
-                  <div className="w-11 h-11 bg-gradient-to-br from-brand to-brand-dark text-white
+                  <div className="w-11 h-11 bg-brand-dark text-white
                                   rounded-full flex items-center justify-center font-bold text-sm flex-shrink-0
-                                  group-hover:scale-110 transition-transform duration-300">
+                                  group-hover:scale-110 group-hover:bg-triatech-gradient transition-all duration-300">
                     {s.initials}
                   </div>
                   <div className="flex-1">
@@ -125,8 +127,8 @@ export default function Testimonials() {
                     <span className="text-gray-500 text-xs">{s.role}</span>
                   </div>
                   <div className="w-8 h-8 rounded-full bg-brand-pale flex items-center justify-center
-                                  group-hover:bg-brand transition-colors duration-300">
-                    <i className="fas fa-check text-brand text-xs group-hover:text-white transition-colors duration-300"></i>
+                                  group-hover:bg-triatech-gradient transition-all duration-300">
+                    <i className="fas fa-check text-[#FD486E] text-xs group-hover:text-white transition-colors duration-300"></i>
                   </div>
                 </div>
               </div>
@@ -138,8 +140,9 @@ export default function Testimonials() {
         <div className="flex items-center justify-center gap-4 mt-10">
           <button
             onClick={handlePrev}
+            aria-label="Previous testimonials"
             className="w-11 h-11 rounded-full border border-gray-200 flex items-center justify-center
-                       text-gray-700 hover:bg-brand hover:border-brand hover:text-white transition-all duration-300"
+                       text-gray-700 hover:bg-triatech-gradient hover:border-transparent hover:text-white hover:shadow-accent transition-all duration-300"
           >
             <i className="fa fa-chevron-left text-sm"></i>
           </button>
@@ -148,25 +151,26 @@ export default function Testimonials() {
             {Array.from({ length: total() }).map((_, i) => (
               <button
                 key={i}
+                aria-label={`Slide ${i + 1}`}
                 onClick={() => { goTo(i); resetAuto() }}
                 className={`h-2 rounded-full transition-all duration-300
-                  ${i === current ? 'w-6 bg-brand' : 'w-2 bg-gray-300'}`}
+                  ${i === current ? 'w-7 bg-triatech-gradient' : 'w-2 bg-gray-300'}`}
               />
             ))}
           </div>
 
           <button
             onClick={handleNext}
+            aria-label="Next testimonials"
             className="w-11 h-11 rounded-full border border-gray-200 flex items-center justify-center
-                       text-gray-700 hover:bg-brand hover:border-brand hover:text-white transition-all duration-300"
+                       text-gray-700 hover:bg-triatech-gradient hover:border-transparent hover:text-white hover:shadow-accent transition-all duration-300"
           >
             <i className="fa fa-chevron-right text-sm"></i>
           </button>
         </div>
 
-        {/* Review count badge */}
         <p className="text-center text-gray-400 text-xs mt-6">
-          <i className="fas fa-shield-alt text-brand mr-1"></i>
+          <i className="fas fa-shield-alt text-[#FD486E] mr-1"></i>
           Showing {slides.length} verified client reviews
         </p>
       </div>

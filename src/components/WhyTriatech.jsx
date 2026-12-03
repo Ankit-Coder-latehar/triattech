@@ -49,43 +49,50 @@ function Counter({ target, suffix }) {
 
 export default function WhyTriatech() {
   return (
-    <section id="why" className="relative py-20 bg-why-gradient overflow-hidden">
+    <section id="why" className="relative py-24 bg-why-gradient overflow-hidden">
+      {/* Ambient gradient glow */}
+      <div
+        className="absolute -bottom-32 right-0 w-[520px] h-[520px] rounded-full blur-[160px] opacity-20 pointer-events-none"
+        style={{ background: 'linear-gradient(135deg, #FF7A59, #FC2B7B)' }}
+      />
+
       {/* Dot-grid overlay */}
       <div
-        className="absolute inset-0 opacity-5 pointer-events-none"
+        className="absolute inset-0 opacity-[0.04] pointer-events-none"
         style={{
           backgroundImage: `url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='%23ffffff' fill-opacity='1'%3E%3Ccircle cx='7' cy='7' r='2'/%3E%3C/g%3E%3C/svg%3E")`,
         }}
       />
 
-      <div className="container mx-auto px-6 relative">
-        <div className="grid grid-cols-1 lg:grid-cols-2 gap-16 items-center">
+      <div className="container mx-auto px-6 relative z-10">
+        <div className="grid grid-cols-1 lg:grid-cols-2 gap-14 lg:gap-16 items-center">
 
           {/* Left — Text */}
           <div>
-            <span className="inline-block bg-white/15 text-red-200 text-xs font-bold tracking-widest
-                             uppercase px-4 py-1.5 rounded-full mb-4 border border-white/20">
-              Why Triatech
+            <span className="inline-block bg-white/10 text-white text-xs font-bold tracking-widest
+                             uppercase px-4 py-1.5 rounded-full mb-4 border border-white/15">
+              Why Tria Tech Network
             </span>
-            <h2 className="text-3xl md:text-4xl font-extrabold text-white leading-tight mb-4">
-              The Partner That <span className="text-red-300">Goes Further</span>
+            <h2 className="text-3xl md:text-4xl lg:text-5xl font-black text-white leading-tight mb-4">
+              The Partner That <span className="text-triatech-gradient">Goes Further</span>
             </h2>
-            <p className="text-white/80 text-base leading-relaxed mb-8">
-              Unlike generalist recruiters, Triatech speaks the language of technology. Our consultants
+            <p className="text-gray-300 text-base leading-relaxed mb-8">
+              Unlike generalist recruiters, Tria Tech Network speaks the language of technology. Our consultants
               are former engineers and IT leaders who understand your challenges — and know exactly
               what it takes to solve them.
             </p>
 
-            <div className="space-y-5 mb-8">
+            <div className="space-y-5 mb-9">
               {whyPoints.map((p, i) => (
-                <div key={i} className="flex gap-4 items-start">
-                  <div className="w-11 h-11 bg-white/15 rounded-xl flex items-center justify-center
-                                  text-white text-base flex-shrink-0">
+                <div key={i} className="flex gap-4 items-start group">
+                  <div className="w-11 h-11 bg-white/10 border border-white/15 rounded-xl flex items-center justify-center
+                                  text-[#FD486E] text-base flex-shrink-0 group-hover:bg-triatech-gradient group-hover:text-white group-hover:border-transparent
+                                  group-hover:shadow-accent transition-all duration-300">
                     <i className={`fa ${p.icon}`}></i>
                   </div>
                   <div>
                     <h4 className="font-bold text-white mb-0.5">{p.title}</h4>
-                    <p className="text-white/75 text-sm leading-relaxed">{p.desc}</p>
+                    <p className="text-gray-400 text-sm leading-relaxed">{p.desc}</p>
                   </div>
                 </div>
               ))}
@@ -93,26 +100,27 @@ export default function WhyTriatech() {
 
             <a
               href="#contact"
-              className="inline-flex items-center gap-2 bg-white text-brand font-semibold
-                         px-7 py-3.5 rounded-full hover:bg-brand-pale transition-all
-                         hover:-translate-y-0.5 shadow-lg"
+              className="inline-flex items-center gap-2 bg-triatech-gradient text-white font-bold
+                         px-8 py-4 rounded-full shadow-accent hover:shadow-accent-lg transition-all duration-300
+                         hover:-translate-y-0.5"
             >
               Talk to an Expert <i className="fa fa-arrow-right text-sm"></i>
             </a>
           </div>
 
           {/* Right — Metrics grid */}
-          <div className="grid grid-cols-2 gap-4">
+          <div className="grid grid-cols-2 gap-3 sm:gap-4">
             {metrics.map((m, i) => (
               <div
                 key={i}
-                className="bg-white/12 border border-white/20 rounded-2xl p-5 backdrop-blur-sm
-                           hover:bg-white/20 transition-all duration-300 hover:-translate-y-1"
+                className="relative bg-white/[0.06] border border-white/10 rounded-2xl p-4 sm:p-6 backdrop-blur-sm overflow-hidden
+                           hover:border-[#FD486E]/60 hover:bg-white/10 hover:shadow-accent transition-all duration-300 hover:-translate-y-1 group"
               >
-                <div className="text-3xl font-black text-white leading-none mb-2">
+                <div className="absolute top-0 left-0 right-0 h-[2px] bg-triatech-gradient opacity-50 group-hover:opacity-100 transition-opacity" />
+                <div className="text-2xl sm:text-3xl font-black text-white leading-none mb-2 group-hover:text-triatech-gradient transition-colors">
                   <Counter target={m.number} suffix={m.suffix} />
                 </div>
-                <div className="text-white/70 text-sm leading-snug">{m.label}</div>
+                <div className="text-gray-300 text-xs sm:text-sm leading-snug">{m.label}</div>
               </div>
             ))}
           </div>
@@ -121,4 +129,3 @@ export default function WhyTriatech() {
     </section>
   )
 }
-

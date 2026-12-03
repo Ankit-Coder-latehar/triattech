@@ -1,4 +1,5 @@
-import AnnouncementBar from './components/AnnouncementBar'
+import { useState } from 'react'
+import LoadingScreen   from './components/LoadingScreen'
 import Header         from './components/Header'
 import Hero           from './components/Hero'
 import JobSearch      from './components/JobSearch'
@@ -16,9 +17,11 @@ import Footer         from './components/Footer'
 import BackToTop      from './components/BackToTop'
 
 export default function App() {
+  const [isLoading, setIsLoading] = useState(true)
+
   return (
     <>
-      <AnnouncementBar />
+      {isLoading && <LoadingScreen onComplete={() => setIsLoading(false)} />}
       <Header />
       <main>
         <Hero />
@@ -39,4 +42,3 @@ export default function App() {
     </>
   )
 }
-
